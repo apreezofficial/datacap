@@ -8,7 +8,7 @@ One day my carrier's app said I had used **62.35 GB** of mobile data. I had no i
 
 <img src="docs/screenshots/carrier-60gb.png" width="300">
 
-(Account details cropped out.) So I built DataCap: it measures the Mac's traffic on the hotspot connection and the phone's own cellular traffic separately, so I can see which one is eating the data. It warns me on the Mac at a daily threshold (2 GB by default) and cuts the hotspot at the cap (5 GB by default). It is open source.
+(Account details cropped out.) So I built DataCap: it measures the Mac's traffic on the hotspot connection and the phone's own cellular traffic separately, so I can see which one is eating the data. It sends a notification each time the day passes another whole GB, a stronger warning at 2 GB (by default), and cuts the hotspot at the cap (5 GB by default). It is open source.
 
 DataCap does not explain the carrier's number by itself. It only counts what it sees from the day you start running it, and the carrier's figure may include things it can't measure.
 

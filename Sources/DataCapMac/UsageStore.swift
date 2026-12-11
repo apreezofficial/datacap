@@ -19,6 +19,7 @@ struct DayState: Codable {
     var capReached = false
     var blocked = false
     var resumed = false
+    var gbNotified: Int64? = nil   // highest whole decimal GB already announced today
     var lastRx: UInt64? = nil   // baseline; nil = take a fresh baseline next sample
     var lastTx: UInt64? = nil
 }

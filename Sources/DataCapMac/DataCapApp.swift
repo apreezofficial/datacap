@@ -94,6 +94,7 @@ struct MenuView: View {
                 Stepper("Demo cap \(m.settings.demoCapBytes / 1_000_000) MB", value: $m.settings.demoCapBytes, in: 2_000_000...1_000_000_000, step: 5_000_000)
                 HStack { Button("+5 MB") { m.simulate(mb: 5) }; Button("+50 MB") { m.simulate(mb: 50) } }
             }
+            Button("Send test notification") { m.notify("DataCap test", "If you can read this, Mac alerts work.") }
             Button("Reset today") { m.resetToday() }
             Divider()
             Text("iPhone pairing · server \(m.serverStatus)").font(.caption)

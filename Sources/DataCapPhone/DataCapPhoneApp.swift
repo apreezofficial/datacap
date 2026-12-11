@@ -1,5 +1,6 @@
 import SwiftUI
 import Network
+import UserNotifications
 #if canImport(DataCapCore)
 import DataCapCore
 #endif
@@ -78,6 +79,12 @@ struct PhoneView: View {
             List {
                 if let e = m.error { Section { Text(e).foregroundStyle(.orange) } }
                 if m.token.isEmpty { pairing } else if let s = m.snap { usage(s) } else { Text("Syncing…") }
+                Section("Alerts") {
+                    Button("Send test notification (in 5 s — leave the app)") {
+                        let c = UNMutableNotificationContent(); c.title = "DataCap test"; c.body = "If you can read this, phone alerts work."; c.sound = .default
+                        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "test", content: c, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 5, repeats: false)))
+                    }
+                }
                 Section("This iPhone — cellular interface today") {
                     if cell.available {
                         LabeledContent("Total", value: DataCapFormat.bytes(cell.state.rx + cell.state.tx))

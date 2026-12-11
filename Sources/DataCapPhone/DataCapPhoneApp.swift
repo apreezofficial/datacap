@@ -1,6 +1,8 @@
 import SwiftUI
 import Network
+#if canImport(DataCapCore)
 import DataCapCore
+#endif
 
 // iPhone companion. Add these files + DataCapCore/Snapshot.swift to a new iOS App target in Xcode.
 // Info.plist: NSLocalNetworkUsageDescription, NSBonjourServices = [_datacap._tcp]

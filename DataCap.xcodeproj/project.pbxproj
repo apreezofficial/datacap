@@ -1,0 +1,51 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		A1000001 /* DataCapPhone.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DataCapPhone.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1000002 /* Phone-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Phone-Info.plist"; sourceTree = "<group>"; };
+		A1000003 /* DataCapPhone */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Sources/DataCapPhone; sourceTree = "<group>"; };
+		A1000004 /* DataCapCore */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Sources/DataCapCore; sourceTree = "<group>"; };
+		A1000005 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A1000006 /* Config */ = {isa = PBXGroup; children = (A1000002); path = Config; sourceTree = "<group>"; };
+		A1000007 /* Products */ = {isa = PBXGroup; children = (A1000001); name = Products; sourceTree = "<group>"; };
+		A1000008 = {isa = PBXGroup; children = (A1000003, A1000004, A1000006, A1000007); sourceTree = "<group>"; };
+		A1000009 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A100000A /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A100000B /* DataCapPhone */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1000010;
+			buildPhases = (A1000009, A1000005, A100000A);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (A1000003, A1000004);
+			name = DataCapPhone;
+			productName = DataCapPhone;
+			productReference = A1000001;
+			productType = "com.apple.product-type.application";
+		};
+		A100000C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 2700; LastUpgradeCheck = 2700; };
+			buildConfigurationList = A100000F;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = A1000008;
+			productRefGroup = A1000007;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (A100000B);
+		};
+		A100000D /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; ENABLE_USER_SCRIPT_SANDBOXING = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 6.0; ONLY_ACTIVE_ARCH = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+		A100000E /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; ENABLE_USER_SCRIPT_SANDBOXING = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 6.0; VALIDATE_PRODUCT = YES; }; name = Release; };
+		A100000F /* Project config list */ = {isa = XCConfigurationList; buildConfigurations = (A100000D, A100000E); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A1000011 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/Phone-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = DataCap; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait"; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = com.apreezofficial.datacap.phone; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = 1; SWIFT_EMIT_LOC_STRINGS = YES; }; name = Debug; };
+		A1000012 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = "Config/Phone-Info.plist"; INFOPLIST_KEY_CFBundleDisplayName = DataCap; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait"; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = com.apreezofficial.datacap.phone; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = 1; SWIFT_EMIT_LOC_STRINGS = YES; }; name = Release; };
+		A1000010 /* Target config list */ = {isa = XCConfigurationList; buildConfigurations = (A1000011, A1000012); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = A100000C;
+}

@@ -1,10 +1,15 @@
 # DataCap
 
-Daily data budget for a Mac that uses an iPhone Personal Hotspot. The Mac menu bar app counts bytes on the hotspot connection, warns at 2 GB and cuts Wi-Fi at 5 GB. The iPhone app shows the Mac's usage and the phone's own cellular usage.
+**Check your carrier's data numbers yourself.** DataCap is a free, open-source macOS menu bar app and iOS app that measure your own data usage, tell you every time you use another GB, and show how much of it is download and how much is upload.
+
+- **Mac:** counts bytes sent and received on your hotspot connection, with a daily total, a remaining budget, and a list of the apps using the most data right now. It refreshes every 2 seconds.
+- **iPhone:** shows the Mac's usage and your phone's own cellular usage, so you can compare the two against what your carrier reports.
+- **Alerts:** a notification for every GB (or any step you choose), custom thresholds, a stronger warning, and an automatic cutoff of the Mac's Wi-Fi at your daily cap.
+- **Private:** your usage is stored on your own devices. Nothing is sent to a server.
 
 ## Why this exists
 
-One day my carrier's app said I had used **62.35 GB** of mobile data. I had no idea where it went. The hourly breakdown showed single hours of 28.8 GB and 16.57 GB, and nothing on my phone or Mac could tell me which device or app was responsible.
+One day my carrier's app said I had used **62.35 GB** of mobile data. I had no idea where it went. The hourly breakdown showed single hours of 28.8 GB and 16.57 GB, and I had no way to check it. Nothing on my phone or Mac could tell me which device or app was responsible, or whether the number was right.
 
 <img src="docs/screenshots/carrier-60gb.png" width="300">
 

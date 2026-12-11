@@ -146,6 +146,8 @@ final class Monitor: NSObject, ObservableObject, CLLocationManagerDelegate {
     }
 
     private func evaluateThresholds() {
+        let wasWarned = day.warned, wasCap = day.capReached
+        defer { notifyPerGB(suppress: (!wasWarned && day.warned) || (!wasCap && day.capReached)) }
         if !day.warned && total >= warn {
             day.warned = true
             notify("DataCap: \(DataCapFormat.bytes(warn)) used", "\(DataCapFormat.bytes(total)) used on \(networkLabel). Cap is \(DataCapFormat.bytes(cap)).")
@@ -157,6 +159,19 @@ final class Monitor: NSObject, ObservableObject, CLLocationManagerDelegate {
             notify("DataCap: cap reached", "\(DataCapFormat.bytes(total)) used — cutting \(settings.interface).")
             Task { await server.pushToRelay(event: "cap_reached", snapshot: snapshot()) } // best-effort, never gates cutoff
             cutConnection()
+        }
+    }
+
+    /// One notification each time the daily total passes another whole decimal GB (real mode only).
+    /// Suppressed on the tick where the warning or cap notification already fired.
+    private func notifyPerGB(suppress: Bool) {
+        guard !settings.demoMode else { return }
+        let gb = total / 1_000_000_000
+        let seen = day.gbNotified ?? 0
+        guard gb > seen else { return }
+        day.gbNotified = gb
+        if !suppress && gb >= 1 {
+            notify("DataCap: \(gb) GB used today", "\(DataCapFormat.bytes(total)) on \(networkLabel). \(DataCapFormat.bytes(remaining)) left of \(DataCapFormat.bytes(cap)).")
         }
     }
 

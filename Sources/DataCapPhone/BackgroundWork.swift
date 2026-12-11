@@ -43,6 +43,20 @@ enum BackgroundWork {
         guard let (data, _) = try? await URLSession.shared.data(for: r) else { return }
         let dec = JSONDecoder(); dec.dateDecodingStrategy = .iso8601
         guard let s = try? dec.decode(UsageSnapshot.self, from: data) else { return }
+        let gb = s.totalBytes / 1_000_000_000
+        let gbKey = "lastGB"
+        let gbDay = d.string(forKey: gbKey + "Day") ?? ""
+        let seenGB = gbDay == CellularMeter.today() ? Int64(d.integer(forKey: gbKey)) : 0
+        if gb > seenGB && !s.demoMode {
+            d.set(Int(gb), forKey: gbKey); d.set(CellularMeter.today(), forKey: gbKey + "Day")
+            if s.capState == .ok && gb >= 1 {
+                let g = UNMutableNotificationContent()
+                g.title = "Mac used \(gb) GB today"
+                g.body = "\(DataCapFormat.bytes(s.totalBytes)) of \(DataCapFormat.bytes(s.capBytes))."
+                g.sound = .default
+                try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: UUID().uuidString, content: g, trigger: nil))
+            }
+        }
         let key = "lastNotified"
         let day = CellularMeter.today()
         let last = d.string(forKey: key) ?? ""

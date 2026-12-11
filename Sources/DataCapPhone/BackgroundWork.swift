@@ -12,12 +12,13 @@ enum BackgroundWork {
 
     static func register() {
         BGTaskScheduler.shared.register(forTaskWithIdentifier: taskID, using: nil) { task in
+            nonisolated(unsafe) let t = task
             schedule()   // always queue the next one first
             let work = Task {
                 await run()
-                task.setTaskCompleted(success: true)
+                t.setTaskCompleted(success: true)
             }
-            task.expirationHandler = { work.cancel() }
+            t.expirationHandler = { work.cancel() }
         }
     }
 

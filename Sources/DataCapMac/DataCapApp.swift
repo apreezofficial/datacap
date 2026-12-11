@@ -50,7 +50,8 @@ struct MenuView: View {
             if m.processes.isEmpty { Text("sampling…").font(.caption) }
             ForEach(m.processes) { p in HStack { Text(p.name).lineLimit(1); Spacer(); Text(DataCapFormat.bytes(p.bytes)) }.font(.caption) }
             Divider()
-            DisclosureGroup("Settings & pairing", isExpanded: $showSettings) { settings }
+            Text("Settings & pairing").font(.subheadline.bold())
+            settings
             HStack { Button("Quit") { NSApplication.shared.terminate(nil) }; Spacer() }
         }
         .padding(12).frame(width: 320)

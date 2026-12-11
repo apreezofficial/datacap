@@ -70,7 +70,7 @@ final class Monitor: NSObject, ObservableObject, CLLocationManagerDelegate {
     func snapshot() -> UsageSnapshot {
         UsageSnapshot(networkName: networkLabel, interfaceName: settings.interface, uploadBytes: day.tx,
                       downloadBytes: day.rx, warnBytes: warn, capBytes: cap, capState: capState,
-                      connectionBlocked: day.blocked, demoMode: settings.demoMode, generatedAt: Date())
+                      connectionBlocked: day.blocked, demoMode: settings.demoMode, generatedAt: Date(), notifyStepBytes: notifyStep)
     }
 
     // MARK: Wi-Fi / location
@@ -162,17 +162,26 @@ final class Monitor: NSObject, ObservableObject, CLLocationManagerDelegate {
         }
     }
 
-    /// One notification each time the daily total passes another whole decimal GB (real mode only).
-    /// Suppressed on the tick where the warning or cap notification already fired.
+    var notifyStep: Int64 { max(100_000_000, settings.notifyStep ?? 1_000_000_000) }
+
+    /// One notification each time the daily total passes another multiple of the chosen step (real mode only),
+    /// plus any custom one-off thresholds. Step alerts are suppressed on the tick where the warning/cap already fired.
     private func notifyPerGB(suppress: Bool) {
         guard !settings.demoMode else { return }
-        let gb = total / 1_000_000_000
-        let seen = day.gbNotified ?? 0
-        guard gb > seen else { return }
-        day.gbNotified = gb
-        if !suppress && gb >= 1 {
-            notify("DataCap: \(gb) GB used today", "\(DataCapFormat.bytes(total)) on \(networkLabel). \(DataCapFormat.bytes(remaining)) left of \(DataCapFormat.bytes(cap)).")
+        let step = notifyStep
+        let level = (total / step) * step
+        if level > (day.notifiedBytes ?? 0) {
+            day.notifiedBytes = level
+            if !suppress {
+                notify("DataCap: \(DataCapFormat.bytes(level)) used today", "\(DataCapFormat.bytes(total)) on \(networkLabel). \(DataCapFormat.bytes(remaining)) left of \(DataCapFormat.bytes(cap)).")
+            }
         }
+        var fired = day.firedCustom ?? []
+        for c in (settings.customAlerts ?? []).sorted() where total >= c && !fired.contains(c) {
+            fired.append(c)
+            notify("DataCap alert: \(DataCapFormat.bytes(c))", "You asked to be told at \(DataCapFormat.bytes(c)). Used \(DataCapFormat.bytes(total)) today.")
+        }
+        day.firedCustom = fired
     }
 
     // MARK: cutoff

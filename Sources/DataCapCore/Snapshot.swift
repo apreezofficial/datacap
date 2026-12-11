@@ -13,13 +13,15 @@ public struct UsageSnapshot: Codable, Equatable, Sendable {
     public var connectionBlocked: Bool
     public var demoMode: Bool
     public var generatedAt: Date
+    public var notifyStepBytes: Int64?
 
     public var totalBytes: Int64 { uploadBytes + downloadBytes }
     public var remainingBytes: Int64 { max(0, capBytes - totalBytes) }
 
     public init(networkName: String, interfaceName: String, uploadBytes: Int64, downloadBytes: Int64,
                 warnBytes: Int64, capBytes: Int64, capState: CapState, connectionBlocked: Bool,
-                demoMode: Bool, generatedAt: Date) {
+                demoMode: Bool, generatedAt: Date, notifyStepBytes: Int64? = nil) {
+        self.notifyStepBytes = notifyStepBytes
         self.networkName = networkName; self.interfaceName = interfaceName
         self.uploadBytes = uploadBytes; self.downloadBytes = downloadBytes
         self.warnBytes = warnBytes; self.capBytes = capBytes; self.capState = capState

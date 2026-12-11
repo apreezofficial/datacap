@@ -20,6 +20,10 @@ struct DataCapApp: App {
 struct MenuView: View {
     @ObservedObject var m: Monitor
     @State private var showSettings = false
+    @State private var customGB = 3.0
+    func gb(_ b: Binding<Int64>) -> Binding<Double> {
+        Binding(get: { Double(b.wrappedValue) / 1e9 }, set: { b.wrappedValue = Int64(($0 * 1e9).rounded()) })
+    }
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("DataCap").font(.headline) + Text(m.settings.demoMode ? "  DEMO" : "").font(.caption).foregroundColor(.orange)
@@ -67,6 +71,22 @@ struct MenuView: View {
                 Spacer()
                 Button("Use current") { m.useCurrentNetwork() }.disabled(m.currentSSID == nil)
                 Button("Any") { m.settings.meteredSSID = "" }
+            }
+            Text("Alerts").font(.caption.bold())
+            Stepper("Warn at \(DataCapFormat.bytes(m.settings.warnBytes))", value: gb($m.settings.warnBytes), in: 0.5...50, step: 0.5)
+            Stepper("Cap (cut off) at \(DataCapFormat.bytes(m.settings.capBytes))", value: gb($m.settings.capBytes), in: 0.5...100, step: 0.5)
+            Stepper("Notify every \(DataCapFormat.bytes(m.notifyStep))", value: gb(Binding(get: { m.notifyStep }, set: { m.settings.notifyStep = $0 })), in: 0.1...10, step: 0.1)
+            ForEach(m.settings.customAlerts ?? [], id: \.self) { c in
+                HStack { Text("Also alert at \(DataCapFormat.bytes(c))").font(.caption); Spacer()
+                    Button("Remove") { m.settings.customAlerts = (m.settings.customAlerts ?? []).filter { $0 != c } } }
+            }
+            HStack {
+                Stepper("Custom: \(String(format: "%.1f", customGB)) GB", value: $customGB, in: 0.1...100, step: 0.5)
+                Button("Add") {
+                    let b = Int64(customGB * 1e9)
+                    var l = m.settings.customAlerts ?? []; if !l.contains(b) { l.append(b) }
+                    m.settings.customAlerts = l
+                }
             }
             Toggle("Demo mode (10 MB warn / 25 MB cap)", isOn: $m.settings.demoMode)
             if m.settings.demoMode {

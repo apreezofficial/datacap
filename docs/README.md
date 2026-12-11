@@ -10,8 +10,8 @@
 - Demo mode: 10 MB warn / 25 MB cap, with +5/+50 MB simulate buttons.
 - Processes list uses `nettop`, best-effort, separate from the cap.
 
-## iPhone companion (source written, not built)
-`Sources/DataCapPhone` + `Sources/DataCapCore/Snapshot.swift`: create an iOS App in Xcode, add these files, set Info.plist `NSLocalNetworkUsageDescription` and `NSBonjourServices` = `_datacap._tcp`. Pair with the 6-digit code (5 min) in the Mac menu; later syncs use a bearer token. Sync is plain HTTP on the LAN, polled while the app is open. Verify Personal Hotspot separately on real devices; failures show in-app. LAN cannot deliver an alert after the Mac disconnects or wake a suspended app.
+## iPhone companion (Xcode project, builds for simulator)
+Open `DataCap.xcodeproj`, scheme `DataCapPhone`. For a real iPhone: select the target, Signing & Capabilities, choose your Team (bundle id `com.apreezofficial.datacap.phone`), run. Allow Local Network when prompted. Pair using the 6-digit code from the Mac menu (5 min); later syncs use a bearer token over plain HTTP on the LAN (ATS local-networking exception in `Config/Phone-Info.plist`). Polls while the app is open. Verify Personal Hotspot separately on real devices; failures show in-app. LAN cannot deliver an alert after the Mac disconnects or wake a suspended app. Not yet run on a simulator or device.
 
 ## Optional APNs relay (design only)
 Mac POSTs `{event,total}` to a relay URL (`defaults write com.apreezofficial.datacap relayURL <url>`) before cutting; relay holds the APNs key and pushes to the iPhone's device token. Fire-and-forget; cutoff never waits on it.

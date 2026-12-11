@@ -4,5 +4,7 @@
 <key>NSLocalNetworkUsageDescription</key><string>DataCap talks to your Mac on the local network to show its data usage.</string>
 <key>NSBonjourServices</key><array><string>_datacap._tcp</string></array>
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
+<key>UIBackgroundModes</key><array><string>fetch</string></array>
+<key>BGTaskSchedulerPermittedIdentifiers</key><array><string>com.apreezofficial.datacap.phone.refresh</string></array>
 <key>UILaunchScreen</key><dict/>
 </dict></plist>

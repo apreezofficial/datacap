@@ -7,7 +7,10 @@ import DataCapCore
 // iPhone companion. Add these files + DataCapCore/Snapshot.swift to a new iOS App target in Xcode.
 // Info.plist: NSLocalNetworkUsageDescription, NSBonjourServices = [_datacap._tcp]
 
-@main struct DataCapPhoneApp: App { var body: some Scene { WindowGroup { PhoneView() } } }
+@main struct DataCapPhoneApp: App {
+    init() { BackgroundWork.register(); BackgroundWork.requestNotifications() }
+    var body: some Scene { WindowGroup { PhoneView() } }
+}
 
 @MainActor final class PhoneModel: ObservableObject {
     @Published var host = UserDefaults.standard.string(forKey: "host") ?? ""   // e.g. 192.168.1.20:PORT
@@ -86,7 +89,7 @@ struct PhoneView: View {
             }
             .navigationTitle("DataCap")
             .refreshable { await m.refresh() }
-            .onChange(of: phase) { _, p in if p == .active { cell.sample(); Task { await m.refresh() } } }
+            .onChange(of: phase) { _, p in if p == .active { cell.sample(); Task { await m.refresh() } } else if p == .background { BackgroundWork.schedule() } }
             .task { cell.start(); m.browse(); while true { await m.refresh(); try? await Task.sleep(for: .seconds(10)) } }
         }
     }

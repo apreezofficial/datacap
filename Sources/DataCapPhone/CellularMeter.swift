@@ -29,16 +29,16 @@ final class CellularMeter: ObservableObject {
         timer = Timer.scheduledTimer(withTimeInterval: 10, repeats: true) { [weak self] _ in Task { @MainActor in self?.sample() } }
     }
 
-    static func today() -> String {
+    nonisolated static func today() -> String {
         let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; f.locale = Locale(identifier: "en_US_POSIX"); return f.string(from: Date())
     }
-    static func bootTime() -> Int {
+    nonisolated static func bootTime() -> Int {
         var tv = timeval(); var size = MemoryLayout<timeval>.size
         var mib: [Int32] = [CTL_KERN, KERN_BOOTTIME]
         sysctl(&mib, 2, &tv, &size, nil, 0)
         return tv.tv_sec
     }
-    static func read() -> (rx: UInt32, tx: UInt32)? {
+    nonisolated static func read() -> (rx: UInt32, tx: UInt32)? {
         var ifap: UnsafeMutablePointer<ifaddrs>?
         guard getifaddrs(&ifap) == 0, let first = ifap else { return nil }
         defer { freeifaddrs(ifap) }

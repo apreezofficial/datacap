@@ -4,6 +4,7 @@ import CoreWLAN
 import CoreLocation
 import UserNotifications
 import AppKit
+import ServiceManagement
 import DataCapCore
 
 struct ProcUsage: Identifiable { let id: String; let name: String; let bytes: Int64 }
@@ -49,6 +50,7 @@ final class Monitor: NSObject, ObservableObject, CLLocationManagerDelegate {
             Task { @MainActor in self?.notifyStatus = ok ? "allowed" : "denied — enable in System Settings ▸ Notifications" }
         }
         server.start()
+        try? SMAppService.mainApp.register()   // start at login so the phone can always reconnect
         timer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.tick() }
         }

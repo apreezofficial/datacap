@@ -12,7 +12,8 @@ final class SyncServer {
 
     func start() {
         do {
-            let l = try NWListener(using: .tcp)
+            let fixed = try? NWListener(using: .tcp, on: 52718)
+            let l = try fixed ?? NWListener(using: .tcp)   // fixed port so the phone can reconnect after restarts
             l.service = NWListener.Service(name: Host.current().localizedName ?? "Mac", type: dataCapBonjourType)
             l.stateUpdateHandler = { [weak self] st in
                 Task { @MainActor in

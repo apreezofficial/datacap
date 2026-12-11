@@ -162,7 +162,7 @@
 				DEVELOPMENT_TEAM = Z66HQU72YD;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/Phone-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = DataCap;
+				INFOPLIST_KEY_CFBundleDisplayName = APDataCap;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -183,7 +183,7 @@
 				DEVELOPMENT_TEAM = Z66HQU72YD;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/Phone-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = DataCap;
+				INFOPLIST_KEY_CFBundleDisplayName = APDataCap;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;

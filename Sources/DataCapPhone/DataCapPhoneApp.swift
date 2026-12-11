@@ -59,22 +59,35 @@ import DataCapCore
             if (resp as? HTTPURLResponse)?.statusCode == 401 { error = "Pairing no longer valid — pair again."; token = ""; return }
             let dec = JSONDecoder(); dec.dateDecodingStrategy = .iso8601
             snap = try dec.decode(UsageSnapshot.self, from: d); lastSync = Date(); error = nil
-        } catch { self.error = "Sync failed (Mac asleep, disconnected, or hotspot blocks local access): \(error.localizedDescription)" }
+        } catch {
+            self.error = "Sync failed (Mac asleep, disconnected, or hotspot blocks local access): \(error.localizedDescription)"
+            if let r = found.first { choose(r) }   // re-find the Mac (its address may have changed); next poll retries
+        }
     }
 }
 
 struct PhoneView: View {
     @StateObject var m = PhoneModel()
+    @StateObject var cell = CellularMeter()
+    @Environment(\.scenePhase) var phase
     var body: some View {
         NavigationStack {
             List {
                 if let e = m.error { Section { Text(e).foregroundStyle(.orange) } }
                 if m.token.isEmpty { pairing } else if let s = m.snap { usage(s) } else { Text("Syncing…") }
-                Section("Phone cellular") { Text("Not implemented. Would measure only cellular traffic through DataCap's own VPN — see docs/CELLULAR.md.").font(.caption) }
+                Section("This iPhone — cellular interface today") {
+                    if cell.available {
+                        LabeledContent("Total", value: DataCapFormat.bytes(cell.state.rx + cell.state.tx))
+                        LabeledContent("Download", value: DataCapFormat.bytes(cell.state.rx))
+                        LabeledContent("Upload", value: DataCapFormat.bytes(cell.state.tx))
+                    } else { Text("No cellular interface found (cellular off or unavailable).").foregroundStyle(.orange) }
+                    Text("Measures all traffic on this phone's cellular interface, including Personal Hotspot traffic from your Mac, so don't add it to the Mac total. It is not your carrier's bill, and counts can miss usage if the phone reboots or is idle for a long time.").font(.caption)
+                }
             }
             .navigationTitle("DataCap")
             .refreshable { await m.refresh() }
-            .task { m.browse(); while true { await m.refresh(); try? await Task.sleep(for: .seconds(10)) } }
+            .onChange(of: phase) { _, p in if p == .active { cell.sample(); Task { await m.refresh() } } }
+            .task { cell.start(); m.browse(); while true { await m.refresh(); try? await Task.sleep(for: .seconds(10)) } }
         }
     }
     var pairing: some View {

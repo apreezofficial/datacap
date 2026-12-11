@@ -16,4 +16,4 @@ Open `DataCap.xcodeproj`, scheme `DataCapPhone`. For a real iPhone: select the t
 ## Optional APNs relay (design only)
 Mac POSTs `{event,total}` to a relay URL (`defaults write com.apreezofficial.datacap relayURL <url>`) before cutting; relay holds the APNs key and pushes to the iPhone's device token. Fire-and-forget; cutoff never waits on it.
 
-## iPhone cellular monitoring (not implemented — see CELLULAR.md)
+## iPhone cellular monitoring (interface counter, see CELLULAR.md)
